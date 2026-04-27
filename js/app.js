@@ -12,17 +12,29 @@ const navToggle = document.getElementById("navToggle");
 const mainNav = document.getElementById("mainNav");
 const contactForm = document.getElementById("contactForm");
 const formSuccess = document.getElementById("formSuccess");
+const themeToggle = document.getElementById("themeToggle");
+const favoriteCounter = document.getElementById("favoriteCounter");
+const metricFavorites = document.getElementById("metricFavorites");
+const carousel = document.getElementById("itemCarousel");
+const carouselPrev = document.getElementById("carouselPrev");
+const carouselNext = document.getElementById("carouselNext");
 
 const statProducts = document.getElementById("statProducts");
 const statCategories = document.getElementById("statCategories");
+const statEvents = document.getElementById("statEvents");
 
+const FAVORITES_KEY = "cafeFavorites";
+let favorites = [];
 let activeCategory = "all";
 let searchTerm = "";
 
 function init() {
+  loadTheme();
+  loadFavorites();
   populateStats();
   renderFilters();
   renderCards(catalog);
+  renderCarousel();
   setupEvents();
   animateCounters();
 }
@@ -31,6 +43,8 @@ function populateStats() {
   const categories = new Set(catalog.map((item) => item.category));
   statProducts.textContent = String(catalog.length);
   statCategories.textContent = String(categories.size);
+  statEvents.textContent = String(catalog.filter((item) => item.category === "eventos").length);
+  updateFavoriteSummary();
 }
 
 function renderFilters() {
@@ -64,8 +78,9 @@ function renderCards(items) {
   emptyState.classList.remove("visible");
 
   cardsGrid.innerHTML = items
-    .map(
-      (item) => `
+    .map((item) => {
+      const isFavorite = favorites.includes(item.id);
+      return `
         <article class="card">
           <img class="card__image" src="${item.image}" alt="Imagen representativa de ${item.title}">
           <div class="card__body">
@@ -76,13 +91,16 @@ function renderCards(items) {
             <h3>${item.title}</h3>
             <p>${item.description}</p>
             <div class="card__actions">
-              <button class="card__button card__button--primary" data-action="details" data-id="${item.id}">Ver detalle</button>
-              <button class="card__button card__button--ghost" data-action="highlight" data-id="${item.id}">Destacar</button>
+              <a class="card__button card__button--primary" href="detalle.html?id=${item.id}">Ver detalle</a>
+              <div class="card__row">
+                <button class="card__button card__button--ghost" data-action="details" data-id="${item.id}">Vista rápida</button>
+                <button class="card__button card__button--ghost" data-action="favorite" data-id="${item.id}">${isFavorite ? "Favorito guardado" : "Guardar favorito"}</button>
+              </div>
             </div>
           </div>
         </article>
-      `
-    )
+      `;
+    })
     .join("");
 }
 
@@ -135,10 +153,8 @@ function setupEvents() {
       openDetails(selectedItem);
     }
 
-    if (action === "highlight") {
-      button.textContent = "Destacado";
-      button.disabled = true;
-      button.style.opacity = "0.7";
+    if (action === "favorite") {
+      toggleFavorite(id);
     }
   });
 
@@ -147,6 +163,10 @@ function setupEvents() {
   navToggle.addEventListener("click", () => {
     mainNav.classList.toggle("open");
   });
+
+  themeToggle?.addEventListener("click", toggleTheme);
+  carouselPrev?.addEventListener("click", () => scrollCarousel(-1));
+  carouselNext?.addEventListener("click", () => scrollCarousel(1));
 
   contactForm.addEventListener("submit", handleSubmit);
 }
@@ -233,6 +253,84 @@ function renderErrors(errors) {
     const target = document.getElementById(targetId);
     if (target) target.textContent = message;
   });
+}
+
+function loadTheme() {
+  const theme = localStorage.getItem("restaurantTheme") || "dark";
+  document.documentElement.classList.toggle("light-mode", theme === "light");
+  if (themeToggle) {
+    themeToggle.textContent = theme === "light" ? "Modo oscuro" : "Modo claro";
+  }
+}
+
+function toggleTheme() {
+  const isLightMode = document.documentElement.classList.toggle("light-mode");
+  localStorage.setItem("restaurantTheme", isLightMode ? "light" : "dark");
+  if (themeToggle) {
+    themeToggle.textContent = isLightMode ? "Modo oscuro" : "Modo claro";
+  }
+}
+
+function loadFavorites() {
+  try {
+    favorites = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+  } catch {
+    favorites = [];
+  }
+  updateFavoriteSummary();
+}
+
+function saveFavorites() {
+  localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+  updateFavoriteSummary();
+}
+
+function updateFavoriteSummary() {
+  if (favoriteCounter) {
+    favoriteCounter.textContent = `${favorites.length} favorito${favorites.length === 1 ? "" : "s"}`;
+  }
+
+  if (metricFavorites) {
+    metricFavorites.textContent = String(favorites.length);
+  }
+}
+
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter((itemId) => itemId !== id);
+  } else {
+    favorites.push(id);
+  }
+
+  saveFavorites();
+  renderCards(catalog);
+}
+
+function renderCarousel() {
+  if (!carousel) return;
+
+  const featuredItems = catalog.slice(0, 6);
+  carousel.innerHTML = featuredItems
+    .map(
+      (item) => `
+      <article class="carousel-item">
+        <img src="${item.image}" alt="${item.title}">
+        <div class="carousel-card">
+          <span class="eyebrow">${capitalize(item.category)}</span>
+          <h3>${item.title}</h3>
+          <p>${item.description}</p>
+          <a class="btn btn--primary" href="detalle.html?id=${item.id}">Ver detalle</a>
+        </div>
+      </article>
+    `
+    )
+    .join("");
+}
+
+function scrollCarousel(direction) {
+  if (!carousel) return;
+  const cardWidth = carousel.querySelector(".carousel-item")?.clientWidth || 260;
+  carousel.scrollBy({ left: direction * (cardWidth + 18), behavior: "smooth" });
 }
 
 function animateCounters() {

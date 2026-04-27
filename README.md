@@ -1,4 +1,4 @@
-# Vitrina Rural Plus
+# Café Rural Plus
 
 Proyecto web avanzado, visual y totalmente editable para estudiantes que necesitan practicar **modificación de páginas existentes, personalización visual, ajuste de scripts y pruebas funcionales**.
 
@@ -20,21 +20,25 @@ Este proyecto fue creado para que el estudiante pueda:
 - navegación responsive;
 - buscador dinámico;
 - filtros por categoría;
-- tarjetas renderizadas con JavaScript;
-- modal con detalle de cada iniciativa;
-- contadores animados;
-- formulario con validación;
-- estructura lista para repositorio profesional.
+- catálogo de productos y servicios para cafetería;
+- página de detalle adicional `detalle.html`;
+- carrusel de ofertas destacadas;
+- modo oscuro/claro y favoritos guardados en localStorage;
+- contadores animados y métricas de impacto;
+- formulario de reservas/catering con validación;
+- diseño visual renovado con paleta cálida y tipografía moderna.
 
 ## Estructura del proyecto
 ```bash
 vitrina-rural-pro-max/
 ├── index.html
+├── detalle.html
 ├── README.md
 ├── css/
 │   └── styles.css
 ├── js/
-│   └── app.js
+│   ├── app.js
+│   └── detail.js
 ├── data/
 │   └── catalog.js
 ├── img/

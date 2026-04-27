@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vitrina Rural Plus: proyecto web interactivo para portafolio estudiantil, con filtros, búsqueda, modal, estadísticas y formulario validado." />
-  <title>Vitrina Rural Plus</title>
+  <meta name="description" content="Café Rural Plus: menú digital para cafetería con catálogos, favoritos, carrusel, modo oscuro y formulario de reservas." />
+  <title>Café Rural Plus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <div class="page-shell">
     <header class="topbar">
       <a href="#inicio" class="brand">
-        <span class="brand__mark">VR+</span>
+        <span class="brand__mark">CR+</span>
         <div>
-          <strong>Vitrina Rural Plus</strong>
-          <small>Proyecto de portafolio web</small>
+          <strong>Café Rural Plus</strong>
+          <small>Menú digital para cafetería</small>
         </div>
       </a>
 
@@ -29,32 +29,36 @@
 
       <nav class="nav" id="mainNav">
         <a href="#inicio">Inicio</a>
-        <a href="#catalogo">Catálogo</a>
+        <a href="#catalogo">Menú</a>
+        <a href="#destacados">Destacados</a>
         <a href="#estadisticas">Impacto</a>
         <a href="#agenda">Agenda</a>
         <a href="#contacto">Contacto</a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar modo claro u oscuro">Modo claro</button>
+      <div class="favorite-summary">
+        <span id="favoriteCounter">0 favoritos</span>
+      </div>
     </header>
 
     <main>
       <section class="hero" id="inicio">
         <div class="hero__content">
-          <span class="badge">Semana 7 · Modificación, personalización y ajuste</span>
-          <h1>Una vitrina digital lista para estudiar, personalizar, ejecutar y mostrar en GitHub.</h1>
+          <span class="badge">Cafetería y restaurante · Proyecto personalizable</span>
+          <h1>Transforma esta vitrina digital en un menú elegante y funcional para tu cafetería.</h1>
           <p>
-            Este proyecto fue diseñado para que los estudiantes no solo vean código, sino que lo entiendan,
-            lo modifiquen, lo prueben y lo conviertan en una pieza sólida de portafolio.
+            Diseña una experiencia web para clientes, con reservas, solicitud de catering, favoritos y un catálogo visual.
           </p>
 
           <div class="hero__actions">
-            <a href="#catalogo" class="btn btn--primary">Explorar catálogo</a>
-            <a href="#docs" class="btn btn--ghost">Ver guía técnica</a>
+            <a href="#catalogo" class="btn btn--primary">Ver el menú</a>
+            <a href="#docs" class="btn btn--ghost">Leer guía</a>
           </div>
 
           <ul class="hero__features">
-            <li>HTML semántico y organizado</li>
-            <li>CSS moderno, responsive y editable</li>
-            <li>JavaScript con filtros, modal y validación</li>
+            <li>Interfaz moderna para cafetería</li>
+            <li>Modo claro/oscuro y favoritos</li>
+            <li>Carrusel de especialidades</li>
           </ul>
         </div>
 
@@ -67,8 +71,8 @@
                 <span>Iniciativas</span>
               </article>
               <article>
-                <strong id="statCategories">0</strong>
-                <span>Categorías</span>
+                <strong id="statFavorites">0</strong>
+                <span>Favoritos</span>
               </article>
               <article>
                 <strong id="statEvents">4</strong>
@@ -105,6 +109,22 @@
         <p class="empty-state hidden" id="emptyState">No se encontraron resultados. Cambia el filtro o escribe otra búsqueda.</p>
       </section>
 
+      <section class="section section--carousel" id="destacados">
+        <div class="section__header">
+          <div>
+            <span class="eyebrow">Selección premium</span>
+            <h2>Platos y experiencias destacadas</h2>
+            <p>Un carrusel de ofertas especiales para inspirar la propuesta del restaurante.</p>
+          </div>
+          <div class="carousel-controls">
+            <button class="btn btn--ghost" id="carouselPrev">Anterior</button>
+            <button class="btn btn--ghost" id="carouselNext">Siguiente</button>
+          </div>
+        </div>
+
+        <div class="carousel" id="itemCarousel"></div>
+      </section>
+
       <section class="section section--accent" id="estadisticas">
         <div class="section__header">
           <div>
@@ -116,19 +136,24 @@
 
         <div class="metrics-grid">
           <article class="metric glass">
-            <span>Comunidades vinculadas</span>
-            <strong data-counter="12">0</strong>
-            <p>Ejemplo de dato editable para adaptar el proyecto a una institución o emprendimiento.</p>
+            <span>Reservas confirmadas</span>
+            <strong data-counter="28">0</strong>
+            <p>Demuestra la capacidad del proyecto para mostrar métricas reales de negocio.</p>
           </article>
           <article class="metric glass">
-            <span>Productos visibles</span>
-            <strong data-counter="48">0</strong>
-            <p>Muestra cómo integrar información dinámica con una presentación más profesional.</p>
+            <span>Platos estrella</span>
+            <strong data-counter="14">0</strong>
+            <p>Muestra productos destacados dentro del menú o la carta digital.</p>
           </article>
           <article class="metric glass">
-            <span>Usuarios alcanzados</span>
-            <strong data-counter="320">0</strong>
-            <p>Útil para dar sensación de proyecto real y practicar componentes informativos.</p>
+            <span>Clientes felices</span>
+            <strong data-counter="420">0</strong>
+            <p>Refuerza el valor de una propuesta web atractiva y persuasiva.</p>
+          </article>
+          <article class="metric glass">
+            <span>Favoritos guardados</span>
+            <strong id="metricFavorites">0</strong>
+            <p>Este dato se actualiza con los favoritos que los usuarios elijan.</p>
           </article>
           <article class="metric glass">
             <span>Diseño adaptable</span>
@@ -149,24 +174,24 @@
 
         <div class="timeline">
           <article class="timeline__item">
-            <span class="timeline__date">12 Ago</span>
+            <span class="timeline__date">04 May</span>
             <div>
-              <h3>Feria de productos artesanales</h3>
-              <p>Espacio para mostrar emprendimientos, alimentos y soluciones creadas por la comunidad.</p>
+              <h3>Brunch de lanzamiento</h3>
+              <p>Evento para presentar el nuevo menú de temporada con reservaciones especiales.</p>
             </div>
           </article>
           <article class="timeline__item">
-            <span class="timeline__date">16 Ago</span>
+            <span class="timeline__date">10 May</span>
             <div>
-              <h3>Taller de fotografía para catálogo</h3>
-              <p>Aprende a preparar imágenes más atractivas para tarjetas, banners y portafolios web.</p>
+              <h3>Taller de barismo creativo</h3>
+              <p>Sesión práctica para aprender latte art y preparar bebidas gourmet.</p>
             </div>
           </article>
           <article class="timeline__item">
-            <span class="timeline__date">21 Ago</span>
+            <span class="timeline__date">18 May</span>
             <div>
-              <h3>Demostración de proyecto estudiantil</h3>
-              <p>Presentación de repositorios, README, evidencias de pruebas y explicación de mejoras.</p>
+              <h3>Noche de tapas y música</h3>
+              <p>Encuentro gastronómico con menú especial, música en vivo y ambiente cultural.</p>
             </div>
           </article>
         </div>
@@ -200,19 +225,18 @@
       <section class="section contact-section" id="contacto">
         <div class="contact-layout">
           <div>
-            <span class="eyebrow">Contacto y validación</span>
-            <h2>Formulario con validación en JavaScript</h2>
+            <span class="eyebrow">Contacto y reservas</span>
+            <h2>Solicita reserva, catering o consulta de menú</h2>
             <p>
-              Esta sección permite practicar manejo del DOM, captura de datos, mensajes de error,
-              confirmación de envío y revisión en consola.
+              Envía tu solicitud para eventos, pedidos especiales y apoyo en el diseño del sitio del restaurante.
             </p>
             <ul class="contact-points">
-              <li>Valida nombre, correo, teléfono y categoría.</li>
+              <li>Valida nombre, correo, teléfono y tipo de solicitud.</li>
               <li>Muestra mensajes claros al usuario.</li>
-              <li>Es fácil de adaptar a inscripciones, pedidos o reservas.</li>
+              <li>Es ideal para reservas, pedidos o solicitudes de catering.</li>
             </ul>
           </div>
-
+        
           <form class="contact-form glass" id="contactForm" novalidate>
             <div class="form-row">
               <label for="name">Nombre completo</label>
@@ -233,13 +257,13 @@
                 <small class="error" id="errorPhone"></small>
               </div>
               <div>
-                <label for="interest">Interés principal</label>
+                <label for="interest">Tipo de solicitud</label>
                 <select id="interest" name="interest">
                   <option value="">Selecciona una opción</option>
-                  <option value="productos">Productos</option>
-                  <option value="servicios">Servicios</option>
-                  <option value="eventos">Eventos</option>
-                  <option value="alianzas">Alianzas</option>
+                  <option value="reserva">Reserva</option>
+                  <option value="catering">Catering</option>
+                  <option value="evento">Evento privado</option>
+                  <option value="pedido">Pedido especial</option>
                 </select>
                 <small class="error" id="errorInterest"></small>
               </div>
@@ -247,8 +271,7 @@
 
             <div class="form-row">
               <label for="message">Mensaje</label>
-              <textarea id="message" name="message" rows="4" placeholder="Cuéntanos qué deseas adaptar o mejorar en este proyecto"></textarea>
-              <small class="error" id="errorMessage"></small>
+              <textarea id="message" name="message" rows="4" placeholder="Cuéntanos qué deseas reservar, pedir o adaptar en tu menú."></textarea>
             </div>
 
             <button type="submit" class="btn btn--primary btn--full">Enviar solicitud</button>
@@ -260,8 +283,8 @@
 
     <footer class="footer">
       <div>
-        <strong>Vitrina Rural Plus</strong>
-        <p>Proyecto base premium para práctica, mejora y portafolio estudiantil.</p>
+        <strong>Café Rural Plus</strong>
+        <p>Diseño para cafetería, restaurante y menú digital con funcionalidades modernas.</p>
       </div>
       <div>
         <span>Archivos incluidos</span>
